@@ -72,6 +72,93 @@ a {
   }
 }
 
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 35;
+  width: 360px;
+  height: 360px;
+  pointer-events: none;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, rgba(79, 124, 255, 0.16), rgba(168, 85, 247, 0.08) 38%, transparent 68%);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+
+.spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      420px circle at var(--spotlight-x) var(--spotlight-y),
+      rgba(79, 124, 255, 0.16),
+      rgba(168, 85, 247, 0.08) 32%,
+      transparent 68%
+    );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-blob {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(54px);
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  animation: ambient-float 18s ease-in-out infinite alternate;
+}
+
+.ambient-blob-one {
+  right: -8rem;
+  top: 42rem;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(79, 124, 255, 0.52);
+}
+
+.ambient-blob-two {
+  left: -10rem;
+  top: 118rem;
+  width: 28rem;
+  height: 28rem;
+  background: rgba(168, 85, 247, 0.38);
+  animation-delay: -6s;
+}
+
+@keyframes ambient-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2rem, -1.5rem, 0) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -80,5 +167,10 @@ a {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .cursor-glow,
+  .ambient-blob {
+    display: none !important;
   }
 }

@@ -1,5 +1,10 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, MoveDown, Rocket } from 'lucide-react';
+import { useRef } from 'react';
+import ChapterIndicator from '../components/interactions/ChapterIndicator.jsx';
+import CursorGlow from '../components/interactions/CursorGlow.jsx';
+import HomeScrollProgress from '../components/interactions/HomeScrollProgress.jsx';
+import StoryPathLine from '../components/interactions/StoryPathLine.jsx';
 import PillarCard from '../components/portfolio/PillarCard.jsx';
 import Timeline from '../components/portfolio/Timeline.jsx';
 import Badge from '../components/ui/Badge.jsx';
@@ -22,9 +27,21 @@ const hookLines = [
 ];
 
 export default function Home() {
+  const storyRef = useRef(null);
+
   return (
-    <>
-      <section className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden border-b border-white/8">
+    <div ref={storyRef} className="relative">
+      <CursorGlow />
+      <HomeScrollProgress />
+      <ChapterIndicator />
+      <StoryPathLine targetRef={storyRef} />
+      <div className="ambient-blob ambient-blob-one" aria-hidden="true" />
+      <div className="ambient-blob ambient-blob-two" aria-hidden="true" />
+
+      <section
+        className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden border-b border-white/8"
+        data-home-chapter="Chapter 00 / Entry"
+      >
         <SystemBackdrop />
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
@@ -58,7 +75,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="hero" className="relative overflow-hidden border-b border-white/8">
+      <section
+        id="hero"
+        className="relative overflow-hidden border-b border-white/8"
+        data-home-chapter="Chapter 01 / Build"
+      >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(79,124,255,0.18),transparent_30rem)]" />
         <div className="relative mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <motion.div
@@ -91,7 +112,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="pillars" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section
+        id="pillars"
+        className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      >
         <SectionHeader
           eyebrow="Core pillars"
           title="Systems thinking across the full lifecycle."
@@ -121,7 +145,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section
+        className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        data-home-chapter="Chapter 04 / Timeline"
+      >
         <SectionHeader
           eyebrow="Timeline"
           title="From engineering to systems to security."
@@ -131,7 +158,7 @@ export default function Home() {
         <Timeline items={timelineItems} />
       </section>
 
-      <section className="border-t border-white/8">
+      <section className="border-t border-white/8" data-home-chapter="Chapter 05 / Contact">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-accent/10 p-7 shadow-glow sm:p-10">
             <p className="max-w-3xl text-2xl font-semibold leading-snug text-white sm:text-4xl">
@@ -151,6 +178,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

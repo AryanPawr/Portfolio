@@ -28,6 +28,19 @@ describe('portfolio routes', () => {
   });
 });
 
+describe('homepage interaction layer', () => {
+  it('renders premium story interactions without changing the content model', () => {
+    renderRoute('/');
+
+    expect(screen.getByTestId('cursor-glow')).toBeInTheDocument();
+    expect(screen.getByTestId('home-scroll-progress')).toBeInTheDocument();
+    expect(screen.getByTestId('chapter-indicator')).toHaveTextContent('Chapter');
+    expect(screen.getByTestId('story-path-line')).toBeInTheDocument();
+    expect(screen.getAllByTestId('spotlight-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('magnetic-button').length).toBeGreaterThanOrEqual(5);
+  });
+});
+
 describe('portfolio content model', () => {
   it('defines every requested navigation destination', () => {
     expect(navigationItems.map((item) => item.href)).toEqual([

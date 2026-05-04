@@ -14,6 +14,15 @@ const toneClass = {
 export default function PillarCard({ pillar, index = 0 }) {
   const Icon = pillar.icon;
 
+  const handlePointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    event.currentTarget.style.setProperty('--spotlight-x', `${x}px`);
+    event.currentTarget.style.setProperty('--spotlight-y', `${y}px`);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -25,8 +34,11 @@ export default function PillarCard({ pillar, index = 0 }) {
     >
       <Link
         to={pillar.route}
+        data-testid="spotlight-card"
+        data-home-chapter={`Chapter ${pillar.eyebrow} / ${pillar.title}`}
+        onPointerMove={handlePointerMove}
         className={[
-          'group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-6 shadow-soft transition duration-300',
+          'spotlight-card group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-6 shadow-soft transition duration-300 hover:scale-[1.01]',
           toneClass[pillar.tone] ?? '',
         ].join(' ')}
       >
