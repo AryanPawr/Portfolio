@@ -29,15 +29,29 @@ describe('portfolio routes', () => {
 });
 
 describe('homepage interaction layer', () => {
-  it('renders premium story interactions without changing the content model', () => {
+  it('renders the system layers journey without changing the content model', () => {
     renderRoute('/');
 
     expect(screen.getByTestId('cursor-glow')).toBeInTheDocument();
     expect(screen.getByTestId('home-scroll-progress')).toBeInTheDocument();
-    expect(screen.getByTestId('chapter-indicator')).toHaveTextContent('Chapter');
+    expect(screen.getByTestId('layer-indicator')).toHaveTextContent('Layer');
     expect(screen.getByTestId('story-path-line')).toBeInTheDocument();
-    expect(screen.getAllByTestId('spotlight-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('system-layer')).toHaveLength(7);
+    expect(screen.getAllByTestId('spotlight-card').length).toBeGreaterThanOrEqual(7);
     expect(screen.getAllByTestId('magnetic-button').length).toBeGreaterThanOrEqual(5);
+  });
+
+  it.each([
+    'Layer 01 — Interface',
+    'Layer 02 — Application',
+    'Layer 03 — Infrastructure',
+    'Layer 04 — Security',
+    'Layer 05 — Intelligence',
+    'Layer 06 — Future',
+    'Final Layer — Connection',
+  ])('shows %s', (heading) => {
+    renderRoute('/');
+    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
   });
 });
 

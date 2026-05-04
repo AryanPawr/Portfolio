@@ -91,6 +91,7 @@ a {
 .spotlight-card {
   --spotlight-x: 50%;
   --spotlight-y: 50%;
+  --layer-accent: #4f7cff;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -105,7 +106,7 @@ a {
   background:
     radial-gradient(
       420px circle at var(--spotlight-x) var(--spotlight-y),
-      rgba(79, 124, 255, 0.16),
+      color-mix(in srgb, var(--layer-accent) 26%, transparent),
       rgba(168, 85, 247, 0.08) 32%,
       transparent 68%
     );
@@ -148,6 +149,51 @@ a {
   height: 28rem;
   background: rgba(168, 85, 247, 0.38);
   animation-delay: -6s;
+}
+
+.system-layer {
+  --layer-accent: #4f7cff;
+  --layer-depth: 0.2;
+}
+
+.system-layer::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 0;
+  height: 34%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, var(--layer-depth)));
+}
+
+.system-layer-parallax {
+  position: absolute;
+  inset: -16% -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--layer-accent) 28%, transparent), transparent 22rem),
+    radial-gradient(circle at 78% 62%, rgba(255, 255, 255, 0.055), transparent 24rem);
+  filter: blur(2px);
+  opacity: 0.8;
+}
+
+.system-layer-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at 50% 36%, black, transparent 72%);
+}
+
+.glass-layer-panel {
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @keyframes ambient-float {

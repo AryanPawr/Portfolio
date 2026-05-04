@@ -15,6 +15,7 @@ export default function Button({
   to,
   href,
   icon: Icon,
+  endIcon: EndIcon,
   variant = 'secondary',
   className = '',
   onPointerMove,
@@ -58,12 +59,19 @@ export default function Button({
     >
       {Icon ? <Icon size={17} aria-hidden="true" /> : null}
       <span>{children}</span>
-      {href?.startsWith('http') ? <ArrowUpRight size={15} aria-hidden="true" /> : null}
+      {EndIcon ? (
+        <EndIcon
+          size={15}
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:translate-x-1"
+        />
+      ) : null}
+      {!EndIcon && href?.startsWith('http') ? <ArrowUpRight size={15} aria-hidden="true" /> : null}
     </motion.span>
   );
 
   const classes = [
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition duration-200 focus:outline-none focus:ring-2 focus:ring-accent/60 focus:ring-offset-2 focus:ring-offset-ink-950',
+    'group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition duration-200 focus:outline-none focus:ring-2 focus:ring-accent/60 focus:ring-offset-2 focus:ring-offset-ink-950',
     variants[variant] ?? variants.secondary,
     className,
   ].join(' ');
